@@ -8,16 +8,25 @@ import type {
   Scenario,
 } from "./types";
 
-// Локально по умолчанию :8000. На Vercel / любом не-localhost — тот же origin
-// (/api/… → FastAPI rewrite), если явно не задан NEXT_PUBLIC_API_URL.
+// Локально по умолчанию :8000. На деплое — тот же origin (/api → FastAPI rewrite).
+// Игнорируем NEXT_PUBLIC_API_URL=http://localhost:… если страница не на localhost
+// (частая ошибка в Vercel Environment Variables).
 function resolveApiUrl(): string {
-  if (process.env.NEXT_PUBLIC_API_URL !== undefined) {
-    return process.env.NEXT_PUBLIC_API_URL;
+  const configured = process.env.NEXT_PUBLIC_API_URL;
+  const onLocalHost =
+    typeof window !== "undefined" &&
+    (window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1");
+
+  if (configured !== undefined && configured !== "") {
+    const pointsToLocal = /^(https?:\/\/)?(localhost|127\.0\.0\.1)(:\d+)?/i.test(
+      configured
+    );
+    if (!(pointsToLocal && !onLocalHost)) {
+      return configured;
+    }
   }
-  if (process.env.VERCEL) {
-    return "";
-  }
-  if (typeof window !== "undefined" && window.location.hostname !== "localhost") {
+  if (process.env.VERCEL || (typeof window !== "undefined" && !onLocalHost)) {
     return "";
   }
   return "http://localhost:8000";
