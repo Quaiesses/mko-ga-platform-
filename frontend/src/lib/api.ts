@@ -8,12 +8,14 @@ import type {
   Scenario,
 } from "./types";
 
-// Локально по умолчанию :8000. На Vercel задайте NEXT_PUBLIC_API_URL="" —
-// тогда запросы идут на тот же origin (/api/...), а rewrite шлёт их в FastAPI.
+// Локально по умолчанию :8000. На Vercel — тот же origin (/api/… → FastAPI rewrite),
+// если явно не задан NEXT_PUBLIC_API_URL.
 const API_URL =
   process.env.NEXT_PUBLIC_API_URL !== undefined
     ? process.env.NEXT_PUBLIC_API_URL
-    : "http://localhost:8000";
+    : process.env.VERCEL
+      ? ""
+      : "http://localhost:8000";
 
 function authHeader(token?: string | null): HeadersInit {
   const t = token ?? (typeof window !== "undefined" ? localStorage.getItem("token") : null);
