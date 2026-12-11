@@ -27,4 +27,8 @@ app.include_router(router)
 
 @app.on_event("startup")
 def on_startup() -> None:
-    get_store()
+    try:
+        get_store()
+    except Exception as exc:  # noqa: BLE001 — don't crash the whole function on seed I/O
+        # LocalStore may fail on a cold read-only FS; first request will retry.
+        print(f"store startup warning: {exc}")

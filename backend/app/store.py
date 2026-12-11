@@ -51,6 +51,7 @@ class LocalStore:
         self.scenarios_path = STORE_DIR / "scenarios.json"
         self.runs_path = STORE_DIR / "runs.json"
         self._ensure_seeded()
+        self._ensure_demo_user()
 
     def _ensure_seeded(self) -> None:
         with _lock:
@@ -63,6 +64,13 @@ class LocalStore:
                 _write_json(self.users_path, [])
             if not self.runs_path.exists():
                 _write_json(self.runs_path, [])
+
+    def _ensure_demo_user(self) -> None:
+        """Seed demo account for local / ephemeral Vercel demos."""
+        try:
+            self.ensure_user("demo_user@mko-ga.local", "DemoUser123!", "Demo User")
+        except Exception:
+            pass
 
     def _system_scenarios(self) -> list[dict[str, Any]]:
         portfolio_src = DATA_DIR / "sample_portfolio_returns.csv"

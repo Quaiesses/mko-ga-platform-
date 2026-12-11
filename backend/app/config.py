@@ -1,13 +1,25 @@
+import os
+import tempfile
 from functools import lru_cache
 from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA_DIR = ROOT / "data"
 BACKEND_DIR = Path(__file__).resolve().parents[1]
-STORE_DIR = BACKEND_DIR / "data" / "store"
-STORAGE_DIR = BACKEND_DIR / "storage"
+# Sample CSV: monorepo `data/` locally; on Vercel backend service root may be `backend/`.
+_DATA_CANDIDATES = (
+    ROOT / "data",
+    BACKEND_DIR / "data",
+    Path(__file__).resolve().parents[1].parent / "data",
+)
+DATA_DIR = next((p for p in _DATA_CANDIDATES if p.is_dir()), ROOT / "data")
+
+# Vercel / serverless: only /tmp is writable.
+_VERCEL = bool(os.environ.get("VERCEL") or os.environ.get("AWS_LAMBDA_FUNCTION_NAME"))
+_RUNTIME_ROOT = Path(tempfile.gettempdir()) / "mko-ga" if _VERCEL else BACKEND_DIR
+STORE_DIR = _RUNTIME_ROOT / "data" / "store"
+STORAGE_DIR = _RUNTIME_ROOT / "storage"
 
 
 class Settings(BaseSettings):
@@ -37,7 +49,12 @@ class Settings(BaseSettings):
 
     @property
     def cors_origins(self) -> list[str]:
-        return [o.strip() for o in self.api_cors_origins.split(",") if o.strip()]
+        origins = [o.strip() for o in self.api_cors_origins.split(",") if o.strip()]
+        # Same-origin rewrite still benefits from allowing the deployment URL.
+        vercel_url = os.environ.get("VERCEL_URL")
+        if vercel_url:
+            origins.append(f"https://{vercel_url}")
+        return origins
 
     @property
     def admin_email_set(self) -> set[str]:

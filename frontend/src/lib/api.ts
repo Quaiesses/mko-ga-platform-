@@ -8,14 +8,20 @@ import type {
   Scenario,
 } from "./types";
 
-// Локально по умолчанию :8000. На Vercel — тот же origin (/api/… → FastAPI rewrite),
-// если явно не задан NEXT_PUBLIC_API_URL.
-const API_URL =
-  process.env.NEXT_PUBLIC_API_URL !== undefined
-    ? process.env.NEXT_PUBLIC_API_URL
-    : process.env.VERCEL
-      ? ""
-      : "http://localhost:8000";
+// Локально по умолчанию :8000. На Vercel / любом не-localhost — тот же origin
+// (/api/… → FastAPI rewrite), если явно не задан NEXT_PUBLIC_API_URL.
+function resolveApiUrl(): string {
+  if (process.env.NEXT_PUBLIC_API_URL !== undefined) {
+    return process.env.NEXT_PUBLIC_API_URL;
+  }
+  if (process.env.VERCEL) {
+    return "";
+  }
+  if (typeof window !== "undefined" && window.location.hostname !== "localhost") {
+    return "";
+  }
+  return "http://localhost:8000";
+}
 
 function authHeader(token?: string | null): HeadersInit {
   const t = token ?? (typeof window !== "undefined" ? localStorage.getItem("token") : null);
@@ -27,7 +33,7 @@ async function request<T>(
   options: RequestInit = {},
   token?: string | null
 ): Promise<T> {
-  const res = await fetch(`${API_URL}${path}`, {
+  const res = await fetch(`${resolveApiUrl()}${path}`, {
     ...options,
     headers: {
       ...(options.body instanceof FormData ? {} : { "Content-Type": "application/json" }),
