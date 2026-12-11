@@ -11,7 +11,6 @@ from fastapi import HTTPException
 from ..config import get_settings
 from ..ga.base import GAParams
 from ..ga.nsga2 import run_nsga2
-from ..ga.simplex_mo import run_simplex
 from ..ga.vega import run_vega
 from ..problems import build_problem
 
@@ -86,6 +85,8 @@ def run_optimization(
             repair=problem.repair,
         )
     elif algo == "simplex":
+        from ..ga.simplex_mo import run_simplex
+
         meta = problem.meta or {}
         coeffs = meta.get("coefficients")
         if coeffs is None or problem.problem_type not in ("linear_mo", "custom"):
