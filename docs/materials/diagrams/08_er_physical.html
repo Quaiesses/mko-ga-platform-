@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <title>Физическая ER-модель</title>
+  <link rel="stylesheet" href="_assets/diagram.css" />
+  <style>
+    svg.diagram text.small { font-size: 15px; }
+    svg.diagram text.title { font-size: 16px; }
+    svg.diagram text.pk { font-size: 15px; font-weight: 650; fill: #142033; }
+    svg.diagram text.rel { font-size: 14px; fill: #1a2433; font-weight: 600; }
+    svg.diagram text.note { font-size: 12.5px; fill: #4a5568; }
+    svg.diagram text.card { font-size: 15px; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <nav class="diagram-nav">
+    <a href="01_deployment.html">Развёртывание</a>
+    <a href="02_use_case.html">Use case</a>
+    <a href="03_sequence_optimize.html">Последовательность</a>
+    <a href="04_class_client.html">Классы клиента</a>
+    <a href="05_class_server.html">Классы сервера</a>
+    <a href="06_er_conceptual.html">ER концепт.</a>
+    <a href="07_er_logical.html">ER логич.</a>
+    <a href="08_er_physical.html">ER физич.</a>
+    <a href="09_components.html">Компоненты</a>
+  </nav>
+
+  <header>
+    <h1>Физическая модель данных (PostgreSQL / Supabase)</h1>
+    <p>
+      Связи проведены между полями (PK ↔ FK). Первичные ключи названы
+      по сущности (<code>user_id</code>, <code>scenario_id</code>, <code>run_id</code>, <code>point_id</code>).
+    </p>
+  </header>
+
+  <div class="rules">
+    <strong>Правила:</strong> типы PostgreSQL; кардинальности у концов связей;
+    подписи — краткие глаголы («создаёт», «использует» и т.п.).
+  </div>
+
+  <div class="canvas-wrap wide">
+    <!-- Шаг строки ≈ 28px; якоря полей по центру строки -->
+    <svg class="diagram" viewBox="0 0 1280 820" role="img" aria-label="Физическая ER-модель">
+
+      <!-- ===== auth.users  y0=40  ===== -->
+      <g>
+        <rect x="40" y="40" width="280" height="170" fill="#fff" stroke="#142033" stroke-width="1.5"/>
+        <rect x="40" y="40" width="280" height="30" fill="#dfe8ee" stroke="#142033" stroke-width="1.5"/>
+        <text class="title" x="180" y="60" text-anchor="middle">auth.users</text>
+        <line x1="40" y1="98" x2="320" y2="98" stroke="#556677" stroke-width="1.45"/>
+        <line x1="40" y1="126" x2="320" y2="126" stroke="#556677" stroke-width="1.45"/>
+        <line x1="40" y1="154" x2="320" y2="154" stroke="#556677" stroke-width="1.45"/>
+        <line x1="40" y1="182" x2="320" y2="182" stroke="#556677" stroke-width="1.45"/>
+        <text class="pk" x="52" y="88">user_id uuid PK</text>
+        <text class="small" x="52" y="116">email varchar</text>
+        <text class="small" x="52" y="144">encrypted_password text</text>
+        <text class="small" x="52" y="172">raw_user_meta_data jsonb</text>
+        <text class="small" x="52" y="200">created_at timestamptz</text>
+        <circle cx="40" cy="84" r="3.2" fill="#142033"/>
+        <circle cx="320" cy="84" r="3.2" fill="#142033"/>
+        <circle cx="180" cy="210" r="3.2" fill="#142033"/>
+      </g>
+
+      <!-- ===== public.profiles  y0=290  ===== -->
+      <g>
+        <rect x="40" y="290" width="280" height="114" fill="#fff" stroke="#142033" stroke-width="1.5"/>
+        <rect x="40" y="290" width="280" height="30" fill="#e6f2f6" stroke="#142033" stroke-width="1.5"/>
+        <text class="title" x="180" y="310" text-anchor="middle">public.profiles</text>
+        <line x1="40" y1="348" x2="320" y2="348" stroke="#556677" stroke-width="1.45"/>
+        <line x1="40" y1="376" x2="320" y2="376" stroke="#556677" stroke-width="1.45"/>
+        <text class="pk" x="52" y="338">user_id uuid PK / FK</text>
+        <text class="small" x="52" y="366">display_name text</text>
+        <text class="small" x="52" y="394">created_at timestamptz NOT NULL</text>
+        <circle cx="40" cy="334" r="3.2" fill="#142033"/>
+      </g>
+
+      <!-- ===== public.scenarios  y0=28  ===== -->
+      <g>
+        <rect x="430" y="28" width="360" height="286" fill="#fff" stroke="#142033" stroke-width="1.5"/>
+        <rect x="430" y="28" width="360" height="30" fill="#e6f2f6" stroke="#142033" stroke-width="1.5"/>
+        <text class="title" x="610" y="48" text-anchor="middle">public.scenarios</text>
+        <line x1="430" y1="86" x2="790" y2="86" stroke="#556677" stroke-width="1.45"/>
+        <line x1="430" y1="114" x2="790" y2="114" stroke="#556677" stroke-width="1.45"/>
+        <line x1="430" y1="142" x2="790" y2="142" stroke="#556677" stroke-width="1.45"/>
+        <line x1="430" y1="170" x2="790" y2="170" stroke="#556677" stroke-width="1.45"/>
+        <line x1="430" y1="198" x2="790" y2="198" stroke="#556677" stroke-width="1.45"/>
+        <line x1="430" y1="226" x2="790" y2="226" stroke="#556677" stroke-width="1.45"/>
+        <line x1="430" y1="254" x2="790" y2="254" stroke="#556677" stroke-width="1.45"/>
+        <line x1="430" y1="282" x2="790" y2="282" stroke="#556677" stroke-width="1.45"/>
+        <text class="pk" x="442" y="76">scenario_id uuid PK</text>
+        <text class="pk" x="442" y="104">user_id uuid FK NULL</text>
+        <text class="small" x="442" y="132">name text NOT NULL</text>
+        <text class="small" x="442" y="160">description text NOT NULL</text>
+        <text class="small" x="442" y="188">problem_type text CHECK</text>
+        <text class="small" x="454" y="216">(portfolio | linear_mo | zdt | custom)</text>
+        <text class="small" x="442" y="244">config / default_ga_params jsonb</text>
+        <text class="small" x="442" y="272">dataset_path / dataset_name text</text>
+        <text class="small" x="442" y="300">is_system · created_at · updated_at</text>
+        <circle cx="430" cy="72" r="3.2" fill="#142033"/>
+        <circle cx="430" cy="100" r="3.2" fill="#142033"/>
+        <circle cx="790" cy="72" r="3.2" fill="#142033"/>
+      </g>
+
+      <!-- ===== public.optimization_runs  y0=370  ===== -->
+      <g>
+        <rect x="430" y="370" width="360" height="282" fill="#fff" stroke="#142033" stroke-width="1.5"/>
+        <rect x="430" y="370" width="360" height="30" fill="#e6f2f6" stroke="#142033" stroke-width="1.5"/>
+        <text class="title" x="610" y="390" text-anchor="middle">public.optimization_runs</text>
+        <line x1="430" y1="428" x2="790" y2="428" stroke="#556677" stroke-width="1.45"/>
+        <line x1="430" y1="456" x2="790" y2="456" stroke="#556677" stroke-width="1.45"/>
+        <line x1="430" y1="484" x2="790" y2="484" stroke="#556677" stroke-width="1.45"/>
+        <line x1="430" y1="512" x2="790" y2="512" stroke="#556677" stroke-width="1.45"/>
+        <line x1="430" y1="540" x2="790" y2="540" stroke="#556677" stroke-width="1.45"/>
+        <line x1="430" y1="568" x2="790" y2="568" stroke="#556677" stroke-width="1.45"/>
+        <line x1="430" y1="596" x2="790" y2="596" stroke="#556677" stroke-width="1.45"/>
+        <line x1="430" y1="624" x2="790" y2="624" stroke="#556677" stroke-width="1.45"/>
+        <text class="pk" x="442" y="418">run_id uuid PK</text>
+        <text class="pk" x="442" y="446">user_id uuid FK NOT NULL</text>
+        <text class="pk" x="442" y="474">scenario_id uuid FK NULL</text>
+        <text class="small" x="442" y="502">scenario_name text NOT NULL</text>
+        <text class="small" x="442" y="530">algorithm text CHECK (nsga2|vega|simplex)</text>
+        <text class="small" x="442" y="558">params / metrics jsonb</text>
+        <text class="small" x="442" y="586">objective_names / variable_names / maximize</text>
+        <text class="small" x="442" y="614">status text / duration_ms int</text>
+        <text class="small" x="442" y="642">created_at timestamptz</text>
+        <circle cx="430" cy="414" r="3.2" fill="#142033"/>
+        <circle cx="430" cy="442" r="3.2" fill="#142033"/>
+        <circle cx="430" cy="470" r="3.2" fill="#142033"/>
+        <circle cx="790" cy="414" r="3.2" fill="#142033"/>
+      </g>
+
+      <!-- ===== public.pareto_points  y0=420  ===== -->
+      <g>
+        <rect x="900" y="420" width="330" height="142" fill="#fff" stroke="#142033" stroke-width="1.5"/>
+        <rect x="900" y="420" width="330" height="30" fill="#e6f2f6" stroke="#142033" stroke-width="1.5"/>
+        <text class="title" x="1065" y="440" text-anchor="middle">public.pareto_points</text>
+        <line x1="900" y1="478" x2="1230" y2="478" stroke="#556677" stroke-width="1.45"/>
+        <line x1="900" y1="506" x2="1230" y2="506" stroke="#556677" stroke-width="1.45"/>
+        <line x1="900" y1="534" x2="1230" y2="534" stroke="#556677" stroke-width="1.45"/>
+        <text class="pk" x="912" y="468">point_id uuid PK</text>
+        <text class="pk" x="912" y="496">run_id uuid FK NOT NULL</text>
+        <text class="small" x="912" y="524">objectives jsonb NOT NULL</text>
+        <text class="small" x="912" y="552">x jsonb NOT NULL</text>
+        <circle cx="900" cy="492" r="3.2" fill="#142033"/>
+      </g>
+
+      <!-- ===== связи ===== -->
+
+      <!-- users → profiles -->
+      <path d="M40,84 H18 V334 H40" fill="none" stroke="#142033" stroke-width="1.6"/>
+      <text class="card" x="4" y="170">1</text>
+      <text class="card" x="4" y="310">1</text>
+      <text class="rel" x="24" y="275">имеет</text>
+
+      <!-- users → scenarios -->
+      <path d="M320,84 H370 V100 H430" fill="none" stroke="#142033" stroke-width="1.6"/>
+      <text class="card" x="328" y="76">1</text>
+      <text class="card" x="395" y="92">0..N</text>
+      <text class="rel" x="372" y="128" text-anchor="middle">создаёт</text>
+
+      <!-- users → runs -->
+      <path d="M180,210 V250 H360 V500 H430 V442" fill="none" stroke="#142033" stroke-width="1.6"/>
+      <text class="card" x="332" y="320">1</text>
+      <text class="card" x="400" y="492">1..N</text>
+      <text class="rel" x="300" y="470" text-anchor="middle">запускает</text>
+
+      <!-- scenarios → runs -->
+      <path d="M790,72 H835 V342 H400 V470 H430" fill="none" stroke="#142033" stroke-width="1.6"/>
+      <text class="card" x="800" y="64">1</text>
+      <text class="card" x="408" y="360">0..N</text>
+      <text class="rel" x="610" y="330" text-anchor="middle">использует</text>
+
+      <!-- runs → points -->
+      <path d="M790,414 H845 V492 H900" fill="none" stroke="#142033" stroke-width="1.6"/>
+      <text class="card" x="800" y="406">1</text>
+      <text class="card" x="862" y="482">1..N</text>
+      <text class="rel" x="848" y="530" text-anchor="middle">содержит</text>
+
+      <text class="note" x="40" y="780">
+        Миграции: init → custom_problem_type → algorithm_simplex. CSV-датасеты — в Storage, не в таблицах.
+      </text>
+    </svg>
+  </div>
+
+  <p class="caption">Рисунок — Физическая модель данных (Supabase / PostgreSQL)</p>
+</body>
+</html>

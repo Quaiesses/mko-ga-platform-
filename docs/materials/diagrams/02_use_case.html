@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <title>Диаграмма вариантов использования</title>
+  <link rel="stylesheet" href="_assets/diagram.css" />
+</head>
+<body>
+  <nav class="diagram-nav">
+    <a href="01_deployment.html">Развёртывание</a>
+    <a href="02_use_case.html">Use case</a>
+    <a href="03_sequence_optimize.html">Последовательность</a>
+    <a href="04_class_client.html">Классы клиента</a>
+    <a href="05_class_server.html">Классы сервера</a>
+    <a href="06_er_conceptual.html">ER концепт.</a>
+    <a href="07_er_logical.html">ER логич.</a>
+    <a href="08_er_physical.html">ER физич.</a>
+    <a href="09_components.html">Компоненты</a>
+  </nav>
+
+  <header>
+    <h1>Диаграмма вариантов использования (UML Use Case)</h1>
+    <p>Актёры снаружи; прецеденты внутри границы; «include» / «extend» между прецедентами.</p>
+  </header>
+
+  <div class="rules">
+    <strong>Правила:</strong> актёры — Пользователь и Администратор (не Клиент/Сервер/БД).
+    «include» — обязательная часть; «extend» — опциональное расширение; стрелка указывает
+    на базовый / включаемый прецедент.
+  </div>
+
+  <div class="canvas-wrap">
+    <svg class="diagram" viewBox="0 0 980 620" role="img" aria-label="Use case">
+      <defs>
+        <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+          <path d="M0,0 L8,4 L0,8" fill="none" stroke="#1f6f8b"/>
+        </marker>
+        <marker id="gen" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+          <path d="M0,0 L10,5 L0,10 Z" fill="#fff" stroke="#142033"/>
+        </marker>
+      </defs>
+
+      <!-- actors -->
+      <g transform="translate(60,280)">
+        <circle cx="0" cy="-28" r="12" fill="none" stroke="#142033" stroke-width="1.8"/>
+        <line x1="0" y1="-16" x2="0" y2="18" stroke="#142033" stroke-width="1.8"/>
+        <line x1="-16" y1="0" x2="16" y2="0" stroke="#142033" stroke-width="1.8"/>
+        <line x1="0" y1="18" x2="-14" y2="42" stroke="#142033" stroke-width="1.8"/>
+        <line x1="0" y1="18" x2="14" y2="42" stroke="#142033" stroke-width="1.8"/>
+        <text class="title" x="0" y="66" text-anchor="middle">Пользователь</text>
+      </g>
+      <g transform="translate(920,280)">
+        <circle cx="0" cy="-28" r="12" fill="none" stroke="#142033" stroke-width="1.8"/>
+        <line x1="0" y1="-16" x2="0" y2="18" stroke="#142033" stroke-width="1.8"/>
+        <line x1="-16" y1="0" x2="16" y2="0" stroke="#142033" stroke-width="1.8"/>
+        <line x1="0" y1="18" x2="-14" y2="42" stroke="#142033" stroke-width="1.8"/>
+        <line x1="0" y1="18" x2="14" y2="42" stroke="#142033" stroke-width="1.8"/>
+        <text class="title" x="0" y="66" text-anchor="middle">Администратор</text>
+      </g>
+
+      <!-- generalization below system box -->
+      <path d="M850,360 C650,520 330,520 130,360" fill="none" stroke="#142033" stroke-width="1.2" marker-end="url(#gen)"/>
+      <rect x="430" y="508" width="120" height="18" rx="3" fill="#fff"/>
+      <text class="muted" x="490" y="521" text-anchor="middle">«generalization»</text>
+
+      <!-- boundary -->
+      <rect x="170" y="30" width="640" height="460" rx="8" fill="#fff" fill-opacity="0.35" stroke="#142033" stroke-width="1.8"/>
+      <text class="title" x="490" y="55" text-anchor="middle">Платформа многокритериальной оптимизации</text>
+
+      <!-- use cases -->
+      <ellipse cx="380" cy="110" rx="105" ry="26" fill="#e6f2f6" stroke="#1f6f8b" stroke-width="1.5"/>
+      <text class="small" x="380" y="114" text-anchor="middle">Аутентификация</text>
+
+      <ellipse cx="380" cy="190" rx="118" ry="28" fill="#e6f2f6" stroke="#1f6f8b" stroke-width="1.5"/>
+      <text class="small" x="380" y="194" text-anchor="middle">Управление сценариями</text>
+
+      <ellipse cx="380" cy="280" rx="128" ry="34" fill="#e6f2f6" stroke="#1f6f8b" stroke-width="1.5"/>
+      <text class="small" x="380" y="276" text-anchor="middle">Запуск оптимизации</text>
+      <text class="small" x="380" y="292" text-anchor="middle">и просмотр результатов</text>
+
+      <ellipse cx="380" cy="370" rx="118" ry="28" fill="#e6f2f6" stroke="#1f6f8b" stroke-width="1.5"/>
+      <text class="small" x="380" y="374" text-anchor="middle">История и сравнение</text>
+
+      <ellipse cx="380" cy="445" rx="110" ry="26" fill="#e6f2f6" stroke="#1f6f8b" stroke-width="1.5"/>
+      <text class="small" x="380" y="449" text-anchor="middle">Экспорт результатов</text>
+
+      <ellipse cx="650" cy="190" rx="95" ry="24" fill="#fff" stroke="#1f6f8b" stroke-dasharray="4 3"/>
+      <text class="small" x="650" y="194" text-anchor="middle">Загрузка CSV</text>
+
+      <ellipse cx="650" cy="280" rx="115" ry="32" fill="#fff" stroke="#1f6f8b" stroke-dasharray="4 3"/>
+      <text class="small" x="650" y="276" text-anchor="middle">Выбор алгоритма</text>
+      <text class="small" x="650" y="292" text-anchor="middle">(NSGA-II / VEGA / симплекс)</text>
+
+      <ellipse cx="650" cy="400" rx="105" ry="30" fill="#e6f2f6" stroke="#1f6f8b" stroke-width="1.5"/>
+      <text class="small" x="650" y="396" text-anchor="middle">Администрирование</text>
+      <text class="small" x="650" y="412" text-anchor="middle">(статистика, демо)</text>
+
+      <!-- associations -->
+      <line x1="85" y1="270" x2="275" y2="115" stroke="#142033" stroke-width="1.15"/>
+      <line x1="85" y1="275" x2="262" y2="190" stroke="#142033" stroke-width="1.15"/>
+      <line x1="85" y1="280" x2="252" y2="280" stroke="#142033" stroke-width="1.15"/>
+      <line x1="85" y1="285" x2="262" y2="370" stroke="#142033" stroke-width="1.15"/>
+      <line x1="85" y1="290" x2="270" y2="440" stroke="#142033" stroke-width="1.15"/>
+      <line x1="895" y1="285" x2="755" y2="395" stroke="#142033" stroke-width="1.15"/>
+
+      <!-- include: Запуск → Аутентификация (слева от овалов, не через «Управление сценариями») -->
+      <path d="M248,280 C230,220 230,160 270,125" fill="none" stroke="#1f6f8b" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+      <rect x="188" y="188" width="58" height="16" rx="2" fill="#fff"/>
+      <text class="muted" x="217" y="200" text-anchor="middle">«include»</text>
+
+      <!-- extend: CSV → Управление сценариями -->
+      <path d="M555,190 L498,190" fill="none" stroke="#1f6f8b" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+      <rect x="512" y="168" width="52" height="16" rx="2" fill="#fff"/>
+      <text class="muted" x="538" y="180" text-anchor="middle">«extend»</text>
+
+      <!-- extend: Выбор алгоритма → Запуск -->
+      <path d="M535,280 L508,280" fill="none" stroke="#1f6f8b" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+      <rect x="512" y="252" width="52" height="16" rx="2" fill="#fff"/>
+      <text class="muted" x="538" y="264" text-anchor="middle">«extend»</text>
+    </svg>
+  </div>
+
+  <p class="caption">Рисунок — Диаграмма вариантов использования</p>
+  <div class="legend">
+    <ul>
+      <li>«include»: запуск оптимизации включает аутентификацию.</li>
+      <li>«extend»: CSV и выбор алгоритма — опциональные расширения.</li>
+    </ul>
+  </div>
+</body>
+</html>

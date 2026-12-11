@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <title>Диаграмма развёртывания</title>
+  <link rel="stylesheet" href="_assets/diagram.css" />
+</head>
+<body>
+  <nav class="diagram-nav">
+    <a href="01_deployment.html">Развёртывание</a>
+    <a href="02_use_case.html">Use case</a>
+    <a href="03_sequence_optimize.html">Последовательность</a>
+    <a href="04_class_client.html">Классы клиента</a>
+    <a href="05_class_server.html">Классы сервера</a>
+    <a href="06_er_conceptual.html">ER концепт.</a>
+    <a href="07_er_logical.html">ER логич.</a>
+    <a href="08_er_physical.html">ER физич.</a>
+    <a href="09_components.html">Компоненты</a>
+  </nav>
+
+  <header>
+    <h1>Диаграмма развёртывания (UML Deployment)</h1>
+    <p>Узлы — вычислительные ресурсы; артефакты — развёрнутое ПО. Связи подписаны протоколами.</p>
+  </header>
+
+  <div class="rules">
+    <strong>Правила:</strong> узел — «куб»; внутри — артефакты; ассоциации между узлами
+    подписываются протоколом. Здесь важно <em>где</em> выполняется код.
+  </div>
+
+  <div class="canvas-wrap">
+    <svg class="diagram" viewBox="0 0 980 540" role="img" aria-label="Диаграмма развёртывания">
+      <defs>
+        <filter id="soft" x="-5%" y="-5%" width="110%" height="110%">
+          <feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-opacity="0.12"/>
+        </filter>
+      </defs>
+
+      <!-- Browser -->
+      <g filter="url(#soft)">
+        <path d="M30,80 h180 l24,-16 h-180 z" fill="#d9e8ef" stroke="#1f6f8b"/>
+        <path d="M210,80 l24,-16 v110 l-24,16 z" fill="#c5dbe6" stroke="#1f6f8b"/>
+        <rect x="30" y="80" width="180" height="110" fill="#f0f6f9" stroke="#1f6f8b" stroke-width="1.6"/>
+        <text class="stereo" x="120" y="102" text-anchor="middle">«device»</text>
+        <text class="title" x="120" y="122" text-anchor="middle">Браузер</text>
+        <rect x="45" y="138" width="150" height="32" rx="4" fill="#fff" stroke="#1f6f8b"/>
+        <text class="small" x="120" y="158" text-anchor="middle">Next.js (frontend)</text>
+      </g>
+
+      <!-- App server -->
+      <g filter="url(#soft)">
+        <path d="M380,60 h220 l24,-16 h-220 z" fill="#d9e8ef" stroke="#1f6f8b"/>
+        <path d="M600,60 l24,-16 v150 l-24,16 z" fill="#c5dbe6" stroke="#1f6f8b"/>
+        <rect x="380" y="60" width="220" height="150" fill="#f0f6f9" stroke="#1f6f8b" stroke-width="1.6"/>
+        <text class="stereo" x="490" y="82" text-anchor="middle">«device»</text>
+        <text class="title" x="490" y="102" text-anchor="middle">Сервер приложения</text>
+        <rect x="400" y="118" width="180" height="28" rx="4" fill="#fff" stroke="#1f6f8b"/>
+        <text class="small" x="490" y="136" text-anchor="middle">FastAPI (backend)</text>
+        <rect x="400" y="154" width="180" height="28" rx="4" fill="#fff" stroke="#1f6f8b"/>
+        <text class="small" x="490" y="172" text-anchor="middle">ga / problems / store</text>
+      </g>
+
+      <!-- Supabase -->
+      <g filter="url(#soft)">
+        <path d="M720,60 h180 l24,-16 h-180 z" fill="#d9e8ef" stroke="#1f6f8b"/>
+        <path d="M900,60 l24,-16 v150 l-24,16 z" fill="#c5dbe6" stroke="#1f6f8b"/>
+        <rect x="720" y="60" width="180" height="150" fill="#f0f6f9" stroke="#1f6f8b" stroke-width="1.6"/>
+        <text class="stereo" x="810" y="82" text-anchor="middle">«device»</text>
+        <text class="title" x="810" y="102" text-anchor="middle">Supabase</text>
+        <rect x="738" y="118" width="145" height="28" rx="4" fill="#fff" stroke="#1f6f8b"/>
+        <text class="small" x="810" y="136" text-anchor="middle">Auth (JWT)</text>
+        <rect x="738" y="154" width="145" height="28" rx="4" fill="#fff" stroke="#1f6f8b"/>
+        <text class="small" x="810" y="172" text-anchor="middle">PostgreSQL + RLS</text>
+      </g>
+
+      <!-- Storage -->
+      <g filter="url(#soft)">
+        <path d="M380,320 h220 l24,-16 h-220 z" fill="#d9e8ef" stroke="#1f6f8b"/>
+        <path d="M600,320 l24,-16 v100 l-24,16 z" fill="#c5dbe6" stroke="#1f6f8b"/>
+        <rect x="380" y="320" width="220" height="100" fill="#f0f6f9" stroke="#1f6f8b" stroke-width="1.6"/>
+        <text class="stereo" x="490" y="342" text-anchor="middle">«device»</text>
+        <text class="title" x="490" y="362" text-anchor="middle">Файловое хранилище</text>
+        <rect x="400" y="378" width="180" height="28" rx="4" fill="#fff" stroke="#1f6f8b"/>
+        <text class="small" x="490" y="396" text-anchor="middle">CSV / Storage bucket</text>
+      </g>
+
+      <!-- links: gap browser→server ≈ 234→380; plate centered in gap -->
+      <line x1="234" y1="145" x2="380" y2="145" stroke="#142033" stroke-width="1.5"/>
+      <rect x="268" y="155" width="78" height="28" rx="3" fill="#fff" stroke="#d8dee6"/>
+      <text class="muted" x="307" y="167" text-anchor="middle">HTTPS / REST</text>
+      <text class="muted" x="307" y="179" text-anchor="middle">Bearer JWT</text>
+
+      <line x1="624" y1="145" x2="720" y2="145" stroke="#142033" stroke-width="1.5"/>
+      <rect x="636" y="155" width="72" height="28" rx="3" fill="#fff" stroke="#d8dee6"/>
+      <text class="muted" x="672" y="167" text-anchor="middle">Auth API</text>
+      <text class="muted" x="672" y="179" text-anchor="middle">SQL (RLS)</text>
+
+      <line x1="490" y1="210" x2="490" y2="320" stroke="#142033" stroke-width="1.5"/>
+      <rect x="508" y="252" width="78" height="20" rx="3" fill="#fff" stroke="#d8dee6"/>
+      <text class="muted" x="547" y="266" text-anchor="middle">чтение CSV</text>
+
+      <text class="muted" x="40" y="500">AUTH_MODE=local: вместо Supabase — JSON store на том же сервере приложения.</text>
+    </svg>
+  </div>
+
+  <p class="caption">Рисунок — Диаграмма развёртывания клиент-серверного приложения МКО</p>
+</body>
+</html>

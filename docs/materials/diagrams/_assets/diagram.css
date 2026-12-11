@@ -1,0 +1,124 @@
+:root {
+  --ink: #142033;
+  --muted: #2c3a4a;
+  --line: #9aa8b5;
+  --accent: #1f6f8b;
+  --accent-soft: #e6f2f6;
+  --paper: #f7f9fb;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.45;
+}
+
+header {
+  max-width: 1100px;
+  margin: 0 auto 20px;
+}
+
+header h1 {
+  margin: 0 0 6px;
+  font-size: 1.35rem;
+  font-weight: 650;
+}
+
+header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  max-width: 70ch;
+}
+
+.rules {
+  max-width: 1100px;
+  margin: 0 auto 16px;
+  padding: 10px 14px;
+  background: #fff;
+  border: 1px solid #d8dee6;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.rules strong { color: var(--ink); }
+
+.canvas-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  background: #fff;
+  border: 1px solid #d8dee6;
+  border-radius: 10px;
+  padding: 16px;
+  overflow: auto;
+}
+
+.canvas-wrap.wide {
+  max-width: 1280px;
+  padding: 20px 32px;
+}
+
+svg.diagram {
+  display: block;
+  margin: 0 auto;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  background: #fff;
+}
+
+.caption {
+  max-width: 1100px;
+  margin: 14px auto 0;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+.legend {
+  max-width: 1100px;
+  margin: 12px auto 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.legend ul {
+  margin: 6px 0 0;
+  padding-left: 1.2rem;
+}
+
+nav.diagram-nav {
+  max-width: 1100px;
+  margin: 0 auto 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+nav.diagram-nav a {
+  font-size: 0.8rem;
+  color: var(--accent);
+  text-decoration: none;
+  border: 1px solid #c5d8e0;
+  background: #fff;
+  padding: 4px 8px;
+  border-radius: 999px;
+}
+
+nav.diagram-nav a:hover { background: var(--accent-soft); }
+
+text {
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  fill: var(--ink);
+}
+
+text.muted { fill: var(--ink); font-size: 12px; }
+text.small { font-size: 12.5px; }
+text.title { font-size: 14px; font-weight: 650; }
+text.stereo { font-size: 12px; fill: var(--ink); font-style: italic; font-weight: 600; }
+text.card { font-size: 12px; font-weight: 700; fill: var(--accent); }

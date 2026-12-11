@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <title>Диаграмма классов — клиент</title>
+  <link rel="stylesheet" href="_assets/diagram.css" />
+</head>
+<body>
+  <nav class="diagram-nav">
+    <a href="01_deployment.html">Развёртывание</a>
+    <a href="02_use_case.html">Use case</a>
+    <a href="03_sequence_optimize.html">Последовательность</a>
+    <a href="04_class_client.html">Классы клиента</a>
+    <a href="05_class_server.html">Классы сервера</a>
+    <a href="06_er_conceptual.html">ER концепт.</a>
+    <a href="07_er_logical.html">ER логич.</a>
+    <a href="08_er_physical.html">ER физич.</a>
+    <a href="09_components.html">Компоненты</a>
+  </nav>
+
+  <header>
+    <h1>Диаграмма классов клиентского приложения</h1>
+    <p>
+      В TypeScript/React классы часто представлены модулями и типами.
+      На диаграмме — ключевые сущности UI-слоя и зависимости использования.
+    </p>
+  </header>
+
+  <div class="rules">
+    <strong>Правила UML class:</strong> три секции (имя / атрибуты / операции);
+    пунктир со стрелкой — зависимость «use». Pages зависят от api и types;
+    Charts и ExportMenu используются страницами runs/compare.
+  </div>
+
+  <div class="canvas-wrap">
+    <svg class="diagram" viewBox="0 0 1040 560" role="img">
+      <defs>
+        <marker id="dep" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+          <path d="M0,0 L8,4 L0,8" fill="none" stroke="#1f6f8b"/>
+        </marker>
+      </defs>
+
+      <!-- AuthProvider -->
+      <g>
+        <rect x="40" y="40" width="200" height="110" fill="#fff" stroke="#142033"/>
+        <rect x="40" y="40" width="200" height="28" fill="#e6f2f6" stroke="#142033"/>
+        <text class="title" x="140" y="59" text-anchor="middle">AuthProvider</text>
+        <line x1="40" y1="68" x2="240" y2="68" stroke="#142033"/>
+        <text class="small" x="50" y="88">user: AuthUser | null</text>
+        <text class="small" x="50" y="106">loading: boolean</text>
+        <line x1="40" y1="116" x2="240" y2="116" stroke="#142033"/>
+        <text class="small" x="50" y="136">login() / logout()</text>
+      </g>
+
+      <!-- api -->
+      <g>
+        <rect x="320" y="30" width="230" height="140" fill="#fff" stroke="#142033"/>
+        <rect x="320" y="30" width="230" height="28" fill="#e6f2f6" stroke="#142033"/>
+        <text class="title" x="435" y="49" text-anchor="middle">api</text>
+        <line x1="320" y1="58" x2="550" y2="58" stroke="#142033"/>
+        <text class="small" x="330" y="78">«module»</text>
+        <line x1="320" y1="88" x2="550" y2="88" stroke="#142033"/>
+        <text class="small" x="330" y="108">listScenarios() / optimize()</text>
+        <text class="small" x="330" y="126">listRuns() / compare()</text>
+        <text class="small" x="330" y="144">adminStats() / …</text>
+      </g>
+
+      <!-- types -->
+      <g>
+        <rect x="640" y="30" width="220" height="140" fill="#fff" stroke="#142033"/>
+        <rect x="640" y="30" width="220" height="28" fill="#e6f2f6" stroke="#142033"/>
+        <text class="title" x="750" y="49" text-anchor="middle">types</text>
+        <line x1="640" y1="58" x2="860" y2="58" stroke="#142033"/>
+        <text class="small" x="650" y="78">Scenario / Run / ParetoPoint</text>
+        <text class="small" x="650" y="96">GAParams</text>
+        <text class="small" x="650" y="114">Algorithm (nsga2|vega|simplex)</text>
+        <text class="small" x="650" y="132">ProblemType</text>
+      </g>
+
+      <!-- AppShell -->
+      <g>
+        <rect x="40" y="240" width="200" height="100" fill="#fff" stroke="#142033"/>
+        <rect x="40" y="240" width="200" height="28" fill="#e6f2f6" stroke="#142033"/>
+        <text class="title" x="140" y="259" text-anchor="middle">AppShell</text>
+        <line x1="40" y1="268" x2="240" y2="268" stroke="#142033"/>
+        <text class="small" x="50" y="288">навигация, guard</text>
+        <line x1="40" y1="300" x2="240" y2="300" stroke="#142033"/>
+        <text class="small" x="50" y="320">render(children)</text>
+      </g>
+
+      <!-- pages -->
+      <g>
+        <rect x="320" y="230" width="230" height="160" fill="#fff" stroke="#142033"/>
+        <rect x="320" y="230" width="230" height="28" fill="#e6f2f6" stroke="#142033"/>
+        <text class="title" x="435" y="249" text-anchor="middle">Pages</text>
+        <line x1="320" y1="258" x2="550" y2="258" stroke="#142033"/>
+        <text class="small" x="330" y="278">scenarios / [id]</text>
+        <text class="small" x="330" y="296">runs / [id]</text>
+        <text class="small" x="330" y="314">history / compare</text>
+        <text class="small" x="330" y="332">admin / help / login</text>
+        <line x1="320" y1="344" x2="550" y2="344" stroke="#142033"/>
+        <text class="small" x="330" y="364">useAuth(), api.*</text>
+      </g>
+
+      <!-- charts -->
+      <g>
+        <rect x="640" y="220" width="180" height="130" fill="#fff" stroke="#142033"/>
+        <rect x="640" y="220" width="180" height="28" fill="#e6f2f6" stroke="#142033"/>
+        <text class="title" x="730" y="239" text-anchor="middle">Charts</text>
+        <line x1="640" y1="248" x2="820" y2="248" stroke="#142033"/>
+        <text class="small" x="650" y="268">ParetoChart</text>
+        <text class="small" x="650" y="286">ConvergenceChart</text>
+        <text class="small" x="650" y="304">WeightsChart</text>
+        <line x1="640" y1="316" x2="820" y2="316" stroke="#142033"/>
+        <text class="small" x="650" y="336">props: points, labels</text>
+      </g>
+
+      <!-- export -->
+      <g>
+        <rect x="860" y="220" width="150" height="130" fill="#fff" stroke="#142033"/>
+        <rect x="860" y="220" width="150" height="28" fill="#e6f2f6" stroke="#142033"/>
+        <text class="title" x="935" y="239" text-anchor="middle">ExportMenu</text>
+        <line x1="860" y1="248" x2="1010" y2="248" stroke="#142033"/>
+        <text class="small" x="870" y="268">exportRunCsv()</text>
+        <text class="small" x="870" y="286">exportRunPdf()</text>
+        <text class="small" x="870" y="304">exportNodePng()</text>
+      </g>
+
+      <!-- deps with clear paths -->
+      <line x1="140" y1="150" x2="140" y2="240" stroke="#1f6f8b" stroke-dasharray="5 4" marker-end="url(#dep)"/>
+      <rect x="150" y="185" width="40" height="14" rx="2" fill="#fff"/>
+      <text class="muted" x="170" y="196" text-anchor="middle">use</text>
+
+      <line x1="240" y1="290" x2="320" y2="290" stroke="#1f6f8b" stroke-dasharray="5 4" marker-end="url(#dep)"/>
+      <rect x="255" y="272" width="40" height="14" rx="2" fill="#fff"/>
+      <text class="muted" x="275" y="283" text-anchor="middle">use</text>
+
+      <line x1="435" y1="230" x2="435" y2="170" stroke="#1f6f8b" stroke-dasharray="5 4" marker-end="url(#dep)"/>
+      <rect x="445" y="190" width="40" height="14" rx="2" fill="#fff"/>
+      <text class="muted" x="465" y="201" text-anchor="middle">use</text>
+
+      <line x1="550" y1="100" x2="640" y2="100" stroke="#1f6f8b" stroke-dasharray="5 4" marker-end="url(#dep)"/>
+      <rect x="570" y="82" width="40" height="14" rx="2" fill="#fff"/>
+      <text class="muted" x="590" y="93" text-anchor="middle">use</text>
+
+      <line x1="550" y1="280" x2="640" y2="280" stroke="#1f6f8b" stroke-dasharray="5 4" marker-end="url(#dep)"/>
+      <rect x="570" y="262" width="40" height="14" rx="2" fill="#fff"/>
+      <text class="muted" x="590" y="273" text-anchor="middle">use</text>
+
+      <path d="M550,340 C700,380 780,320 860,285" fill="none" stroke="#1f6f8b" stroke-dasharray="5 4" marker-end="url(#dep)"/>
+      <rect x="680" y="340" width="40" height="14" rx="2" fill="#fff"/>
+      <text class="muted" x="700" y="351" text-anchor="middle">use</text>
+
+      <text class="muted" x="40" y="430">Пунктир — «use». Algorithm: nsga2 | vega | simplex; ProblemType: portfolio | linear_mo | zdt | custom.</text>
+    </svg>
+  </div>
+
+  <p class="caption">Рисунок — Диаграмма классов (модулей) клиентского приложения</p>
+</body>
+</html>
