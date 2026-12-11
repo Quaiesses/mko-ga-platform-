@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --ink: #142033;
+  --muted: #5b677a;
+  --line: #d8dee6;
+  --accent: #1f6f8b;
+  --accent-soft: #e6f2f6;
+  --pareto: #c45c26;
+  --pareto-soft: #f8ebe4;
+  --compare-a: #1d4ed8;
+  --compare-b: #ea580c;
+  --danger: #b42318;
+  --ok: #1b7a4e;
+}
+
+html,
+body {
+  color: var(--ink);
+  background: var(--bg);
+  font-family: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+}
+
+h1,
+h2,
+.font-display {
+  font-family: var(--font-source-serif), "Source Serif 4", Georgia, serif;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+.page {
+  @apply mx-auto w-full max-w-[1120px] px-4 py-6;
+}
+
+.section {
+  @apply border-b border-[var(--line)] py-5 first:pt-0;
+}
+
+.section-title {
+  @apply font-display text-xl text-[var(--ink)] mb-1;
+}
+
+.section-desc {
+  @apply text-sm text-[var(--muted)] mb-4;
+}
+
+.panel {
+  @apply bg-[var(--surface)] border border-[var(--line)] p-4;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-md bg-[var(--accent)] px-3.5 py-2 text-sm font-medium text-white transition-colors hover:bg-[#185a71] disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)];
+}
+
+.btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 rounded-md border border-[var(--line)] bg-white px-3.5 py-2 text-sm text-[var(--ink)] transition-colors hover:bg-[var(--bg)] disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)];
+}
+
+.btn-sm {
+  @apply px-2.5 py-1.5 text-xs;
+}
+
+.field {
+  @apply w-full rounded-md border border-[var(--line)] bg-white px-3 py-2 text-sm text-[var(--ink)] outline-none transition-colors focus:border-[var(--accent)];
+}
+
+.label-row {
+  @apply mb-1.5 flex items-center gap-1.5 text-sm text-[var(--muted)];
+}
+
+.badge {
+  @apply inline-flex items-center rounded px-2 py-0.5 text-xs font-medium;
+}
+
+.badge-type {
+  @apply badge bg-[var(--accent-soft)] text-[var(--accent)];
+}
+
+.badge-example {
+  @apply badge bg-[var(--pareto-soft)] text-[var(--pareto)];
+}
+
+.badge-mine {
+  @apply badge bg-[var(--bg)] text-[var(--muted)] border border-[var(--line)];
+}
+
+.fade-in {
+  animation: fadeIn 220ms ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in {
+    animation: none;
+  }
+}
+
+.overlay {
+  @apply fixed inset-0 z-50 grid place-items-center bg-[rgba(20,32,51,0.45)];
+}
+
+.hint-pop {
+  @apply absolute z-20 w-64 rounded-md border border-[var(--line)] bg-white p-2.5 text-xs leading-relaxed text-[var(--ink)] shadow-md;
+}
