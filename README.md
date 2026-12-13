@@ -11,7 +11,6 @@
 | Frontend | Next.js (App Router), TypeScript, Tailwind |
 | Backend | FastAPI, NumPy |
 | Auth / БД | Локальный режим (JWT + JSON) или **Supabase** |
-| Сдача | Docker Compose |
 
 ## Типы задач (сценарии)
 
